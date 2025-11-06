@@ -1,10 +1,12 @@
 // src/App.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Topbar from "./components/Topbar";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import About from "./pages/About";
+import Career from "./pages/Career";
 import Contact from "./pages/Contact";
 import SecurityGuard from "./pages/services/SecurityGuard";
 import Bouncer from "./pages/services/Bouncer";
@@ -20,6 +22,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Topbar />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -34,6 +37,7 @@ function App() {
         <Route path="/services/receptionist" element={<Receptionist />} />
         <Route path="/services/live-cctv-monitoring" element={<LiveCCTVMonitoring />} />
         <Route path="/about" element={<About />} />
+        <Route path="/career" element={<Career />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>

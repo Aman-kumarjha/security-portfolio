@@ -5,8 +5,8 @@ import hero3 from "../assets/hero3.jpg";
 import hero4 from "../assets/hero4.jpg";
 import hero5 from "../assets/hero5.jpg";
 
-const AUTO_MS = 5000; // 5 seconds
-const TRANSITION_CLASS = "transition-opacity duration-[800ms] ease-in-out";
+const AUTO_MS = 3000; // 3 seconds
+const TRANSITION_CLASS = "transition-opacity duration-[1000ms] ease-in-out";
 
 const slides = [
   { image: hero1, headline: "Trusted Security, Reliable Protection" },
@@ -61,22 +61,6 @@ const Hero = () => {
         <h1 className="text-white text-4xl md:text-6xl font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">
           {slides[index].headline}
         </h1>
-      </div>
-
-      {/* Indicators */}
-      <div className="absolute bottom-6 left-0 right-0 z-10 flex items-center justify-center gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-              i === index
-                ? "bg-[#1a9bb9] scale-110 shadow-[0_0_0_4px_rgba(26,155,185,0.15)]"
-                : "bg-white/70 hover:bg-white"
-            }`}
-          />
-        ))}
       </div>
 
       {/* Subtle top blend into navbar gradient */}

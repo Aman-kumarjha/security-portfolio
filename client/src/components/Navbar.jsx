@@ -20,22 +20,22 @@ const Navbar = () => {
   const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-[#d4f1f8] via-[#c8eef5] to-[#d4f1f8] backdrop-blur-md shadow-md transition-all duration-300">
+    <nav className="fixed top-10 md:top-12 left-0 right-0 z-50 bg-gradient-to-r from-[#d4f1f8] via-[#c8eef5] to-[#d4f1f8] backdrop-blur-md shadow-md transition-all duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-24 items-center justify-between">
+        <div className="flex py-4 items-center justify-between">
           <div className="flex items-center">
             <Link to="/" className="flex items-center transition-transform hover:scale-110">
-              <img src={logo} alt="Company Logo" className="h-20 w-auto sm:h-22 md:h-24" />
+              <img src={logo} alt="Company Logo" className="h-16 w-auto sm:h-18 md:h-20" />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-6">
+          <div className="hidden md:flex md:items-center md:gap-2">
             <NavLink
               to="/"
-              className={({ isActive }) => `relative text-base font-semibold text-[#0b3d64] transition-all hover:text-[#1a9bb9]
-                after:absolute after:bottom-[-6px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-[#1a9bb9]
-                after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100
+              className={({ isActive }) => `relative text-[17px] font-medium text-[#0b3d64] transition-all hover:text-[#1a9bb9] px-5
+                after:absolute after:bottom-[-8px] after:left-5 after:h-[3px] after:w-[calc(100%-2.5rem)] after:scale-x-0 after:bg-[#1a9bb9]
+                after:origin-left after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100
                 ${isActive ? "text-[#1a9bb9] after:scale-x-100" : ""}`}
               end
             >
@@ -45,12 +45,12 @@ const Navbar = () => {
             <div className="relative group">
               <NavLink
                 to="/services"
-                className={({ isActive }) => `flex items-center gap-1 relative text-base font-semibold text-[#0b3d64] transition-all hover:text-[#1a9bb9]
+                className={({ isActive }) => `flex items-center gap-1.5 relative text-[17px] font-medium text-[#0b3d64] transition-all hover:text-[#1a9bb9] px-5
                   ${isActive ? "text-[#1a9bb9]" : ""}`}
               >
                 Services <ChevronDown className="h-4 w-4" />
               </NavLink>
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute left-0 mt-3 w-72 rounded-lg bg-white shadow-xl ring-1 ring-black/5 transition-all duration-200">
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute left-5 mt-3 w-72 rounded-lg bg-white shadow-xl ring-1 ring-black/5 transition-all duration-300 ease-out">
                 <div className="py-2">
                   {services.map((s) => (
                     <NavLink
@@ -67,19 +67,29 @@ const Navbar = () => {
 
             <NavLink
               to="/about"
-              className={({ isActive }) => `relative text-base font-semibold text-[#0b3d64] transition-all hover:text-[#1a9bb9]
-                after:absolute after:bottom-[-6px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-[#1a9bb9]
-                after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100
+              className={({ isActive }) => `relative text-[17px] font-medium text-[#0b3d64] transition-all hover:text-[#1a9bb9] px-5
+                after:absolute after:bottom-[-8px] after:left-5 after:h-[3px] after:w-[calc(100%-2.5rem)] after:scale-x-0 after:bg-[#1a9bb9]
+                after:origin-left after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100
                 ${isActive ? "text-[#1a9bb9] after:scale-x-100" : ""}`}
             >
               About
             </NavLink>
 
             <NavLink
+              to="/career"
+              className={({ isActive }) => `relative text-[17px] font-medium text-[#0b3d64] transition-all hover:text-[#1a9bb9] px-5
+                after:absolute after:bottom-[-8px] after:left-5 after:h-[3px] after:w-[calc(100%-2.5rem)] after:scale-x-0 after:bg-[#1a9bb9]
+                after:origin-left after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100
+                ${isActive ? "text-[#1a9bb9] after:scale-x-100" : ""}`}
+            >
+              Career
+            </NavLink>
+
+            <NavLink
               to="/contact"
-              className={({ isActive }) => `relative text-base font-semibold text-[#0b3d64] transition-all hover:text-[#1a9bb9]
-                after:absolute after:bottom-[-6px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-[#1a9bb9]
-                after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100
+              className={({ isActive }) => `relative text-[17px] font-medium text-[#0b3d64] transition-all hover:text-[#1a9bb9] px-5
+                after:absolute after:bottom-[-8px] after:left-5 after:h-[3px] after:w-[calc(100%-2.5rem)] after:scale-x-0 after:bg-[#1a9bb9]
+                after:origin-left after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100
                 ${isActive ? "text-[#1a9bb9] after:scale-x-100" : ""}`}
             >
               Contact
@@ -87,7 +97,7 @@ const Navbar = () => {
 
             <Link
               to="/contact"
-              className="rounded-lg bg-[#1a9bb9] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#15849b] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a9bb9]"
+              className="rounded-lg bg-[#1a9bb9] px-5 py-2.5 text-[17px] font-medium text-white shadow-lg transition-all hover:bg-[#15849b] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a9bb9] ml-2"
             >
               Get Quote
             </Link>
@@ -146,6 +156,14 @@ const Navbar = () => {
               className={({ isActive }) => `block rounded-md px-4 py-3 text-lg font-semibold transition-colors hover:bg-[#1a9bb9]/10 ${isActive ? "text-[#1a9bb9]" : "text-[#0b3d64]"}`}
             >
               About
+            </NavLink>
+
+            <NavLink
+              to="/career"
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => `block rounded-md px-4 py-3 text-lg font-semibold transition-colors hover:bg-[#1a9bb9]/10 ${isActive ? "text-[#1a9bb9]" : "text-[#0b3d64]"}`}
+            >
+              Career
             </NavLink>
 
             <NavLink
